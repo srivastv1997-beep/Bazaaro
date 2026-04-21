@@ -1,0 +1,254 @@
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base Reset & Design Tokens ── */
+@layer base {
+  :root {
+    --brand:       #c8833a;
+    --brand-dark:  #b3692a;
+    --brand-light: #faf0e4;
+    --sage:        #527e59;
+    --cream:       #fdf8f3;
+    --surface:     #ffffff;
+    --radius-card: 1rem;
+    --radius-pill: 9999px;
+    --transition:  200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --spring:      300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply font-sans bg-stone-50 text-gray-900;
+    @apply dark:bg-gray-950 dark:text-gray-100;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(200, 131, 58, 0.2);
+    color: inherit;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: #d1c4b4;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #c8833a; }
+  .dark ::-webkit-scrollbar-thumb { background: #374151; }
+  .dark ::-webkit-scrollbar-thumb:hover { background: #c8833a; }
+
+  /* Focus */
+  *:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  h1, h2, h3 { @apply font-display; }
+}
+
+/* ── Component Layer ── */
+@layer components {
+  /* Container */
+  .container-app {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Shimmer skeleton */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      theme('colors.gray.100') 25%,
+      theme('colors.gray.200') 50%,
+      theme('colors.gray.100') 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-lg;
+  }
+  .dark .skeleton {
+    background: linear-gradient(
+      90deg,
+      theme('colors.gray.800') 25%,
+      theme('colors.gray.700') 50%,
+      theme('colors.gray.800') 75%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Brand button */
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply px-6 py-3 rounded-full;
+    @apply bg-brand-500 hover:bg-brand-600 text-white;
+    @apply font-sans font-semibold text-sm tracking-wide;
+    @apply transition-all duration-200;
+    @apply shadow-brand hover:shadow-brand-lg hover:-translate-y-0.5;
+    @apply active:translate-y-0 active:shadow-brand;
+    @apply focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply px-6 py-3 rounded-full;
+    @apply border border-gray-300 dark:border-gray-700;
+    @apply bg-white dark:bg-gray-900;
+    @apply text-gray-700 dark:text-gray-200;
+    @apply font-sans font-semibold text-sm;
+    @apply hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400;
+    @apply transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply px-4 py-2 rounded-xl;
+    @apply text-gray-600 dark:text-gray-400;
+    @apply hover:bg-gray-100 dark:hover:bg-gray-800;
+    @apply font-sans font-medium text-sm;
+    @apply transition-all duration-150;
+  }
+
+  /* Icon button */
+  .btn-icon {
+    @apply w-10 h-10 rounded-full;
+    @apply flex items-center justify-center;
+    @apply text-gray-500 dark:text-gray-400;
+    @apply hover:bg-gray-100 dark:hover:bg-gray-800;
+    @apply transition-all duration-150;
+    @apply relative;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white dark:bg-gray-900;
+    @apply rounded-2xl shadow-card;
+    @apply border border-gray-100 dark:border-gray-800;
+    @apply transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:shadow-card-hover hover:-translate-y-1;
+  }
+
+  /* Input */
+  .input-base {
+    @apply w-full px-4 py-3 rounded-xl;
+    @apply bg-white dark:bg-gray-900;
+    @apply border border-gray-200 dark:border-gray-700;
+    @apply text-gray-900 dark:text-white;
+    @apply placeholder-gray-400 dark:placeholder-gray-500;
+    @apply font-sans text-sm;
+    @apply transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent;
+    @apply hover:border-gray-300 dark:hover:border-gray-600;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full;
+    @apply text-xs font-semibold font-sans tracking-wide;
+  }
+
+  /* Section heading */
+  .eyebrow {
+    @apply text-brand-500 text-xs font-semibold uppercase tracking-[0.2em] font-sans;
+  }
+
+  /* Chip/pill filter */
+  .chip {
+    @apply flex-shrink-0 px-4 py-2 rounded-full;
+    @apply text-sm font-medium font-sans;
+    @apply border border-gray-200 dark:border-gray-700;
+    @apply bg-white dark:bg-gray-900;
+    @apply text-gray-600 dark:text-gray-400;
+    @apply hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400;
+    @apply transition-all duration-200 cursor-pointer;
+    @apply whitespace-nowrap;
+  }
+  .chip-active {
+    @apply bg-brand-500 border-brand-500 text-white !important;
+    @apply hover:bg-brand-600 hover:border-brand-600;
+  }
+
+  /* Product image overlay */
+  .img-zoom {
+    @apply overflow-hidden;
+  }
+  .img-zoom img {
+    @apply transition-transform duration-500 ease-smooth;
+  }
+  .img-zoom:hover img {
+    @apply scale-110;
+  }
+
+  /* Scrollbar hide utility */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  /* Noise texture overlay */
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: inherit;
+  }
+}
+
+/* ── Utilities ── */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .leading-tight-display { line-height: 1.05; }
+
+  /* Stagger animation delays */
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.10s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.20s; }
+  .stagger-5 { animation-delay: 0.25s; }
+  .stagger-6 { animation-delay: 0.30s; }
+
+  /* Transition preset */
+  .trans { transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .trans-spring { transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  /* Text gradient */
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent;
+  }
+
+  /* Backdrop glass */
+  .glass {
+    @apply backdrop-blur-xl bg-white/80 dark:bg-gray-950/80;
+    @apply border border-white/20 dark:border-gray-800/50;
+  }
+}
+
+/* ── Page transitions ── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
